@@ -180,12 +180,6 @@ Currently running on Vercel Hobby plan:
 
 ---
 
-## Goal of the Project
-
-I built this project to challenge myself to go beyond basic UI development. I wanted to get hands-on experience with real-world complexities like integrating actual payment gateways, designing backend architectures, debugging live production deployments, and preparing for freelance work.
-
----
-
 ## Author
 
 **Mohammed Nihad**
