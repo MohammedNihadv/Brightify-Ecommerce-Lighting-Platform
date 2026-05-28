@@ -10,6 +10,7 @@ __pycache__/
 .Python
 env/
 venv/
+.venv/
 ENV/
 env.bak/
 venv.bak/
@@ -19,6 +20,8 @@ instance/
 htmlcov/
 .mypy_cache/
 .ipynb_checkpoints/
+*_results.json
+*_results.txt
 
 # Node
 node_modules/

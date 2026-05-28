@@ -33,7 +33,7 @@ SECRET_KEY = env('SECRET_KEY', default='django-insecure-&+c%30x(4$#wqd0%msc(k2uh
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env('DEBUG')
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost'])
 
 
 # Application definition
@@ -152,7 +152,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.User'
 
-CORS_ALLOW_ALL_ORIGINS = env.bool('CORS_ALLOW_ALL_ORIGINS', default=True)
+CORS_ALLOW_ALL_ORIGINS = env.bool('CORS_ALLOW_ALL_ORIGINS', default=False)
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[
     'http://localhost:5173', 
     'http://127.0.0.1:5173',
@@ -199,8 +199,8 @@ SIMPLE_JWT = {
 }
 
 # Razorpay settings
-RAZORPAY_KEY_ID = env('RAZORPAY_KEY_ID', default='rzp_live_STOIwgXU0KiJN2')
-RAZORPAY_KEY_SECRET = env('RAZORPAY_KEY_SECRET', default='2vYLeDzYzPObV8783JozmEMw')
+RAZORPAY_KEY_ID = env('RAZORPAY_KEY_ID', default='')
+RAZORPAY_KEY_SECRET = env('RAZORPAY_KEY_SECRET', default='')
 
 # Supabase Storage Configuration (S3 Compatible API)
 AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID', default=None)

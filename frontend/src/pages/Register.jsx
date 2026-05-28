@@ -12,9 +12,7 @@ const Register = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
-  const [otpMethod, setOtpMethod] = useState('email'); // 'email' or 'phone'
   const [otpSent, setOtpSent] = useState(false);
   const [timer, setTimer] = useState(0);
   const [error, setError] = useState('');
@@ -49,6 +47,7 @@ const Register = () => {
     localStorage.removeItem('otpRegEmail');
     localStorage.removeItem('otpRegName');
     localStorage.removeItem('otpRegSent');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOtpSent(false);
     setOtp('');
   }, []);

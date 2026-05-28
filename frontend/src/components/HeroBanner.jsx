@@ -59,7 +59,7 @@ const HeroBanner = () => {
                             src={getMediaUrl(currentBanner.image)} 
                             alt={currentBanner.title}
                             onError={handleImageError}
-                            fetchpriority={currentIndex === 0 ? "high" : "low"}
+                            fetchPriority={currentIndex === 0 ? "high" : "low"}
                             loading={currentIndex === 0 ? "eager" : "lazy"}
                             className="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
                         />

@@ -33,6 +33,7 @@ const Profile = () => {
       setPhone(userInfo.phone_number || '');
       fetchMyOrders();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate, userInfo]);
 
   useEffect(() => {
@@ -44,7 +45,7 @@ const Profile = () => {
     }
   }, [location.search]);
 
-  const fetchMyOrders = async () => {
+  async function fetchMyOrders() {
     try {
       const config = {
         headers: { Authorization: `Bearer ${userInfo.token}` },

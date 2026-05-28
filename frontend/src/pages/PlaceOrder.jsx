@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
-import { clearCartItems } from '../slices/cartSlice';
 import { userLogout } from '../slices/userSlice';
 
 const PlaceOrder = () => {
@@ -101,7 +100,7 @@ const PlaceOrder = () => {
           }, config);
           
           navigate(`/order/success`);
-        } catch (err) {
+        } catch {
           navigate(`/order/failed`);
         } finally {
           setLoading(false);
@@ -139,7 +138,7 @@ const PlaceOrder = () => {
         razorpay_payment_id: "mock_payment_id_123",
       }, config);
       navigate(`/order/success`);
-    } catch (err) {
+    } catch {
       navigate(`/order/failed`);
     } finally {
       setLoading(false);

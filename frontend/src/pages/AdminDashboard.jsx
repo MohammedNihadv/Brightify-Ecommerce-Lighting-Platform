@@ -102,6 +102,7 @@ const AdminDashboard = () => {
         fetchBanners()
       ]).catch(err => console.error('Dashboard prefetch error:', err));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate, userInfo]);
 
   // Reset UI state on tab change (data is already loaded)

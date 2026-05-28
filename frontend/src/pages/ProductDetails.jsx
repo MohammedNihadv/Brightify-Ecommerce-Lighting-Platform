@@ -21,7 +21,6 @@ const ProductDetails = () => {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [submitLoading, setSubmitLoading] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
 
   const { userInfo } = useSelector((state) => state.user);
@@ -51,12 +50,12 @@ const ProductDetails = () => {
 
   useEffect(() => {
     fetchProduct();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   const submitHandler = async (e) => {
     e.preventDefault();
     setSubmitLoading(true);
-    setSubmitMessage(null);
     try {
       const config = {
         headers: {
@@ -70,13 +69,12 @@ const ProductDetails = () => {
         config
       );
       setSubmitLoading(false);
-      setSubmitMessage('Review submitted successfully!');
       setRating(0);
       setComment('');
       fetchProduct();
     } catch (err) {
       setSubmitLoading(false);
-      setSubmitMessage(err.response?.data?.detail || err.message);
+      alert(err.response?.data?.detail || err.message);
     }
   };
 

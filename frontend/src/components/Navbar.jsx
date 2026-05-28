@@ -81,7 +81,11 @@ const Navbar = () => {
           const pending = data.filter(order => order.is_paid && !order.is_delivered).length;
           setPendingOrdersCount(pending);
         } catch (error) {
-          console.error('Notification fetch error:', error);
+          if (error.response && error.response.status === 401) {
+            dispatch(userLogout());
+          } else {
+            console.error('Notification fetch error:', error);
+          }
         }
       }
     };

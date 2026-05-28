@@ -22,9 +22,10 @@ const OrderDetails = () => {
     } else {
       fetchOrder();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate, userInfo, id]);
 
-  const fetchOrder = async () => {
+  async function fetchOrder() {
     try {
       const config = { headers: { Authorization: `Bearer ${userInfo.token}` } };
       const { data } = await axios.get(`${import.meta.env.VITE_API_URL || ''}/api/orders/${id}/?cache_bust=${new Date().getTime()}`, config);
